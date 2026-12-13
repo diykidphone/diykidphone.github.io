@@ -4,7 +4,7 @@ A step-by-step build for a locked-down smartphone for your child — no special 
 
 > **What it costs:** The core setup — **GrapheneOS + TimeLimit.io + NextDNS** — has no subscription fee (NextDNS's free tier covers light use; very heavy use may need its paid plan). **Ever Accountable is an optional paid add-on (a monthly subscription)** for parents who want accountability reports and screenshots. If you don't want it, skip it — the rest of the build works without it.
 
-**Tested on:** Google Pixel 10 running the latest GrapheneOS release, December 2026 — in daily use by my child. Ever Accountable and TimeLimit.io were the current releases from the Play Store and F-Droid at the time. *(Menus change over time — if something looks different, follow the intent of the step.)*
+**Tested on:** Google Pixel 10a running the latest GrapheneOS release, December 2026 — in daily use by my child. Ever Accountable and TimeLimit.io were the current releases from the Play Store and F-Droid at the time. *(Menus change over time — if something looks different, follow the intent of the step.)*
 
 ## How the build works
 

@@ -10,7 +10,7 @@
 
 The guide walks through a complete build, in order, with checklists you can tick off as you go:
 
-1. Installing **GrapheneOS** on a Pixel (tested on a **Google Pixel 10**, latest GrapheneOS, December 2026)
+1. Installing **GrapheneOS** on a Pixel (tested on a **Google Pixel 10a**, latest GrapheneOS, December 2026)
 2. Separate **Owner (parent)** and **Child** profiles
 3. **TimeLimit.io** for screen-time limits, app categories, and blocking the Settings app
 4. **NextDNS** as the phone's Private DNS for web filtering
