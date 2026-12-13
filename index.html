@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>DIYKidPhone — Kid-Safe Smartphone Guide</title>
+<meta name="description" content="A free, step-by-step guide to turning a regular Google Pixel into a locked-down phone for your child using GrapheneOS, TimeLimit.io and NextDNS. Ever Accountable is an optional paid add-on.">
+<meta name="color-scheme" content="light dark">
+<meta property="og:title" content="DIYKidPhone — Kid-Safe Smartphone Guide">
+<meta property="og:description" content="Turn a regular Pixel into a locked-down kid phone with GrapheneOS, TimeLimit.io and NextDNS. No kid-phone hardware, no required subscription.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23b4532a'/%3E%3Crect x='20' y='10' width='24' height='44' rx='5' fill='none' stroke='%23fff' stroke-width='4'/%3E%3Ccircle cx='32' cy='46' r='2.5' fill='%23fff'/%3E%3C/svg%3E">
+<script>
+(function(){try{var t=localStorage.getItem('diykidphone-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();
+</script>
+<style>
+:root{--bg:#fbf8f3;--surface:#fff;--surface2:#f3ede4;--text:#2b2622;--muted:#6b6259;--border:#e4dccf;--accent:#b4532a;--accent-ink:#fff;--accent-soft:#f8e6dc;--link:#9a3f17;
+--c-info-bg:#eaf2f8;--c-info-bd:#3b7ca8;--c-warn-bg:#fdeceb;--c-warn-bd:#c23b32;--c-tip-bg:#eef6ea;--c-tip-bd:#4a8a3a;--c-order-bg:#fff4d6;--c-order-bd:#d29a00;--c-author-bg:#efeafa;--c-author-bd:#7355c2;--c-cost-bg:#e8f5f1;--c-cost-bd:#2a8a72;
+--shadow:0 1px 2px rgba(60,40,20,.06),0 4px 14px rgba(60,40,20,.06);--radius:12px}
+:root[data-theme=dark]{--bg:#1a1714;--surface:#242019;--surface2:#2c2721;--text:#ece6df;--muted:#a99f93;--border:#3a342c;--accent:#e08a5f;--accent-ink:#1a1714;--accent-soft:#3a2a20;--link:#f0a98a;
+--c-info-bg:#18262f;--c-info-bd:#5aa3d0;--c-warn-bg:#331b1a;--c-warn-bd:#e5655c;--c-tip-bg:#1d2a1a;--c-tip-bd:#76b564;--c-order-bg:#332a10;--c-order-bd:#e0b030;--c-author-bg:#26203a;--c-author-bd:#a48be0;--c-cost-bg:#14302a;--c-cost-bd:#4fc2a3;--shadow:none}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#1a1714;--surface:#242019;--surface2:#2c2721;--text:#ece6df;--muted:#a99f93;--border:#3a342c;--accent:#e08a5f;--accent-ink:#1a1714;--accent-soft:#3a2a20;--link:#f0a98a;
+--c-info-bg:#18262f;--c-info-bd:#5aa3d0;--c-warn-bg:#331b1a;--c-warn-bd:#e5655c;--c-tip-bg:#1d2a1a;--c-tip-bd:#76b564;--c-order-bg:#332a10;--c-order-bd:#e0b030;--c-author-bg:#26203a;--c-author-bd:#a48be0;--c-cost-bg:#14302a;--c-cost-bd:#4fc2a3;--shadow:none}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:4.5rem;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font:17px/1.65 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+a{color:var(--link)}
+a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:4px}
+.skip{position:absolute;left:-999px;top:0;background:var(--accent);color:var(--accent-ink);padding:.5rem 1rem;z-index:100}
+.skip:focus{left:0}
+.topbar{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:.75rem;padding:.6rem 1rem;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--border)}
+.brand{display:flex;align-items:center;gap:.5rem;font-weight:800;letter-spacing:-.01em;color:var(--text);text-decoration:none;font-size:1.1rem}
+.brand svg{width:26px;height:26px}
+.spacer{flex:1}
+.btn{display:inline-flex;align-items:center;gap:.5rem;padding:.65rem 1.1rem;border-radius:999px;border:1.5px solid var(--accent);background:var(--accent);color:var(--accent-ink);font:inherit;font-weight:700;font-size:.95rem;text-decoration:none;cursor:pointer;line-height:1.2}
+.btn:hover{filter:brightness(1.08)}
+.btn.ghost{background:transparent;color:var(--accent)}
+.btn.small{padding:.4rem .8rem;font-size:.85rem}
+.iconbtn{white-space:nowrap;background:var(--surface);border:1px solid var(--border);color:var(--text);border-radius:999px;padding:.4rem .8rem;font:inherit;font-size:.85rem;cursor:pointer}
+#menuBtn{display:none}
+.hero{max-width:1180px;margin:0 auto;padding:3rem 1.25rem 1.5rem}
+.hero .kicker{display:inline-block;background:var(--accent-soft);color:var(--link);font-weight:700;font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;padding:.3rem .7rem;border-radius:999px}
+.hero h1{font-size:clamp(2rem,5vw,3.2rem);line-height:1.1;margin:.8rem 0 .6rem;letter-spacing:-.02em;max-width:18ch}
+.hero p.sub{font-size:1.2rem;color:var(--muted);max-width:42rem;margin:0 0 1.25rem}
+.cta{display:flex;flex-wrap:wrap;gap:.75rem;margin-bottom:1.1rem}
+.chips{display:flex;flex-wrap:wrap;gap:.5rem;padding:0;margin:0;list-style:none}
+.chips li{background:var(--surface);border:1px solid var(--border);border-radius:999px;padding:.25rem .75rem;font-size:.85rem;color:var(--muted)}
+.layout{max-width:1180px;margin:0 auto;padding:0 1.25rem 3rem;display:grid;grid-template-columns:270px minmax(0,1fr);gap:2.5rem;align-items:start}
+.side{position:sticky;top:4.2rem;max-height:calc(100vh - 5rem);overflow:auto;padding:.5rem 0 1rem;font-size:.92rem}
+.side h2{font-size:.75rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:0 0 .5rem}
+.side ol{list-style:none;margin:0;padding:0;border-left:2px solid var(--border)}
+.side a{display:block;padding:.28rem .75rem;color:var(--muted);text-decoration:none;border-left:2px solid transparent;margin-left:-2px;line-height:1.35}
+.side a:hover{color:var(--text)}
+.side a.active{color:var(--link);border-left-color:var(--accent);font-weight:700}
+.progress{margin:1rem 0 0;padding:.75rem;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);font-size:.85rem}
+.progress .bar{height:6px;background:var(--surface2);border-radius:99px;overflow:hidden;margin:.4rem 0 .6rem}
+.progress .bar i{display:block;height:100%;width:0;background:var(--accent);transition:width .25s}
+article{min-width:0;background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:1.5rem 2rem 2.5rem;box-shadow:var(--shadow)}
+article h2{font-size:1.65rem;line-height:1.25;margin:3rem 0 .75rem;letter-spacing:-.01em;padding-top:1.5rem;border-top:1px solid var(--border)}
+article h2:first-of-type{margin-top:2rem}
+article h3{font-size:1.15rem;margin:1.8rem 0 .5rem;color:var(--link)}
+article p{margin:.7rem 0}
+article ul,article ol{padding-left:1.4rem;margin:.6rem 0}
+article li{margin:.3rem 0}
+article li ul,article li ol{margin:.3rem 0}
+article hr{display:none}
+article hr.last{display:block;border:0;border-top:1px solid var(--border);margin:2.5rem 0 1rem}
+code{font:.9em ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:var(--surface2);padding:.1em .35em;border-radius:5px;word-break:break-word}
+.tablewrap{overflow-x:auto;margin:1rem 0;border:1px solid var(--border);border-radius:var(--radius)}
+table{border-collapse:collapse;width:100%;font-size:.95rem}
+th,td{text-align:left;padding:.6rem .85rem;vertical-align:top;border-bottom:1px solid var(--border)}
+th{background:var(--surface2);font-size:.82rem;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+tr:last-child td{border-bottom:0}
+blockquote{margin:1.2rem 0;padding:.8rem 1.1rem;border-left:5px solid var(--c-info-bd);background:var(--c-info-bg);border-radius:0 var(--radius) var(--radius) 0}
+blockquote p{margin:.2rem 0}
+blockquote.order{border-color:var(--c-order-bd);background:var(--c-order-bg)}
+blockquote.warn{border-color:var(--c-warn-bd);background:var(--c-warn-bg)}
+blockquote.tip{border-color:var(--c-tip-bd);background:var(--c-tip-bg)}
+blockquote.author{border-color:var(--c-author-bd);background:var(--c-author-bg)}
+blockquote.cost{border-color:var(--c-cost-bd);background:var(--c-cost-bg)}
+blockquote .tag{display:block;font-size:.72rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;margin-bottom:.15rem;opacity:.85}
+li.task{list-style:none;margin-left:-1.4rem}
+li.task>label{display:flex;gap:.65rem;align-items:flex-start;cursor:pointer;padding:.2rem .3rem;border-radius:8px}
+li.task>label:hover{background:var(--surface2)}
+li.task input{flex:none;width:1.15rem;height:1.15rem;margin-top:.32rem;accent-color:var(--accent);cursor:pointer}
+li.task>label>span{min-width:0}
+li.task.done>label>span{color:var(--muted);text-decoration:line-through;text-decoration-color:color-mix(in srgb,var(--muted) 50%,transparent)}
+li.task>ul,li.task>ol{margin-left:1.4rem}
+.cta-box{margin:2.5rem 0 0;padding:1.4rem;background:var(--accent-soft);border-radius:var(--radius);text-align:center}
+.cta-box h2{all:unset;display:block;font-size:1.25rem;font-weight:800;margin-bottom:.4rem}
+.cta-box p{margin:.3rem auto 1rem;max-width:34rem}
+footer{max-width:1180px;margin:0 auto;padding:1rem 1.25rem 3rem;color:var(--muted);font-size:.9rem}
+footer .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1.5rem;border-top:1px solid var(--border);padding-top:1.5rem}
+footer h3{margin:0 0 .4rem;font-size:.8rem;letter-spacing:.08em;text-transform:uppercase}
+footer p{margin:.3rem 0}
+@media (max-width:900px){
+ body{font-size:16.5px}
+ #menuBtn{display:inline-flex}
+ .layout{grid-template-columns:minmax(0,1fr);gap:0;padding:0 .75rem 2rem}
+ .topbar{gap:.4rem;padding:.5rem .75rem}
+ .brand{font-size:1rem}
+ .iconbtn{padding:.35rem .65rem}
+ .side{position:fixed;inset:3.4rem 0 auto 0;max-height:calc(100vh - 3.4rem);background:var(--bg);border-bottom:1px solid var(--border);padding:1rem 1.25rem;z-index:40;display:none;box-shadow:0 12px 24px rgba(0,0,0,.2)}
+ .side.open{display:block}
+ article{padding:1rem 1.1rem 2rem;border-radius:12px}
+ article h2{font-size:1.4rem}
+ .hero{padding-top:2rem}
+}
+@media (max-width:380px){.brand{font-size:.9rem}.brand svg{width:22px;height:22px}.iconbtn{font-size:.78rem;padding:.3rem .5rem}.topbar{gap:.3rem;padding:.5rem .5rem}}
+@media print{
+ :root,:root[data-theme=dark]{--bg:#fff;--surface:#fff;--surface2:#f2f2f2;--text:#000;--muted:#333;--border:#999;--link:#000;--accent:#000;--c-info-bg:#fff;--c-warn-bg:#fff;--c-tip-bg:#fff;--c-order-bg:#fff;--c-author-bg:#fff;--c-cost-bg:#fff;--accent-soft:#fff;--shadow:none}
+ body{font-size:11pt;line-height:1.45}
+ .topbar,.side,.cta,.cta-box,.skip,.progress,.noprint{display:none!important}
+ .layout{display:block;padding:0}
+ article{border:0;padding:0;box-shadow:none}
+ .hero{padding:0 0 .5rem}
+ .hero h1{font-size:22pt}
+ h2,h3{break-after:avoid}
+ h2{break-before:auto}
+ li,tr,blockquote{break-inside:avoid}
+ li.task input{appearance:none;-webkit-appearance:none;width:.9rem;height:.9rem;border:1.5px solid #000;border-radius:2px}
+ li.task.done>label>span{text-decoration:none;color:#000}
+ blockquote{border:1px solid #000;border-left-width:5px}
+ a{text-decoration:none}
+ footer{padding:0}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.progress .bar i{transition:none}}
+</style>
+</head>
+<body>
+<a class="skip" href="#guide">Skip to the guide</a>
+<header class="topbar">
+ <a class="brand" href="#top"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#b4532a"/><rect x="20" y="10" width="24" height="44" rx="5" fill="none" stroke="#fff" stroke-width="4"/><circle cx="32" cy="46" r="2.5" fill="#fff"/></svg>DIYKidPhone</a>
+ <span class="spacer"></span>
+ <button id="menuBtn" class="iconbtn" type="button" aria-expanded="false" aria-controls="toc">Contents</button>
+ <button id="themeBtn" class="iconbtn" type="button" aria-label="Toggle light and dark mode">Theme</button>
+</header>
+<section class="hero" id="top">
+ <span class="kicker">Free &amp; open guide</span>
+ <h1>Kid-Safe Smartphone on a Regular Pixel</h1>
+ <p class="sub">Turn a regular Google Pixel into a locked-down phone for your child with GrapheneOS, TimeLimit.io and NextDNS. No kid-phone hardware, no required subscription, no ads, no tracking.</p>
+ <div class="cta">
+  <a class="btn" href="DIYKidPhone-Guide.pdf" download>Download PDF</a>
+  <a class="btn ghost" href="https://ko-fi.com/diykidphone" rel="noopener noreferrer">Support / Buy Me a Coffee</a>
+ </div>
+ <ul class="chips" aria-label="Tested setup">
+  <li>Tested on Google Pixel 10</li><li>Latest GrapheneOS</li><li>December 2026</li><li>Ever Accountable is optional (paid)</li>
+ </ul>
+</section>
+<div class="layout">
+ <aside class="side" id="toc" aria-label="Table of contents">
+  <h2>Contents</h2>
+  <ol>
+   <li><a href="#how-the-build-works">How the build works</a></li>
+   <li><a href="#what-you-need">What you need</a></li>
+   <li><a href="#apps-used">Apps used</a></li>
+   <li><a href="#install-grapheneos">1. Install GrapheneOS</a></li>
+   <li><a href="#set-up-the-owner-profile">2. Set up the Owner (parent) profile</a></li>
+   <li><a href="#create-the-child-profile">3. Create the child profile</a></li>
+   <li><a href="#allow-app-installs-temporarily">4. Allow app installs temporarily</a></li>
+   <li><a href="#install-f-droid-in-the-child-profile">5. Install F-Droid in the child profile</a></li>
+   <li><a href="#install-timelimit-io">6. Install TimeLimit.io</a></li>
+   <li><a href="#install-sandboxed-google-play-in-the-child-profile">7. Install sandboxed Google Play in the child profile (optional)</a></li>
+   <li><a href="#set-up-nextdns-as-private-dns">8. Set up NextDNS as Private DNS</a></li>
+   <li><a href="#install-and-configure-ever-accountable">9. Install and configure Ever Accountable (optional, paid)</a></li>
+   <li><a href="#set-up-timelimit-io">10. Set up TimeLimit.io</a></li>
+   <li><a href="#lock-down-the-child-profile">11. Lock down the child profile</a></li>
+   <li><a href="#disable-app-installs-and-updates-for-the-child-profile">12. Disable app installs and updates for the child profile</a></li>
+   <li><a href="#pre-handoff-test-checklist">13. Pre-handoff test checklist</a></li>
+   <li><a href="#final-state">14. Final state</a></li>
+   <li><a href="#maintenance-routine">15. Maintenance routine</a></li>
+  </ol>
+  <div class="progress" aria-live="polite">
+   <strong id="progText">0 of 0 steps checked</strong>
+   <div class="bar" aria-hidden="true"><i id="progBar"></i></div>
+   <button id="resetBtn" class="iconbtn" type="button">Reset checklist</button>
+   <div style="margin-top:.5rem;color:var(--muted)">Checks are saved only in this browser.</div>
+  </div>
+ </aside>
+ <main>
+  <article id="guide">
+<p>A step-by-step build for a locked-down smartphone for your child — no special "kid phone," no carrier add-on, and no required subscription. It uses a regular Google Pixel, the privacy-focused GrapheneOS operating system, TimeLimit.io for screen-time limits and lockdown, and NextDNS for web filtering. You set it up once.</p>
+<blockquote class="cost" role="note">
+<p><strong>What it costs:</strong> The core setup — <strong>GrapheneOS + TimeLimit.io + NextDNS</strong> — has no subscription fee (NextDNS's free tier covers light use; very heavy use may need its paid plan). <strong>Ever Accountable is an optional paid add-on (a monthly subscription)</strong> for parents who want accountability reports and screenshots. If you don't want it, skip it — the rest of the build works without it.</p>
+</blockquote>
+<p><strong>Tested on:</strong> Google Pixel 10 running the latest GrapheneOS release, December 2026 — in daily use by my child. Ever Accountable and TimeLimit.io were the current releases from the Play Store and F-Droid at the time. <em>(Menus change over time — if something looks different, follow the intent of the step.)</em></p>
+<h2 id="how-the-build-works">How the build works</h2>
+<ul>
+<li><strong>Owner profile</strong> — yours. Used only for setup, updates, and recovery. The child never uses it.</li>
+<li><strong>Child profile</strong> — the child's everyday profile, with approved apps only.</li>
+<li><strong>Ever Accountable</strong> <em>(optional, paid monthly subscription)</em> — accountability reporting and screenshots, sent to you or an accountability partner.</li>
+<li><strong>TimeLimit.io</strong> — screen-time and app limits, plus blocking the Settings app so the child can't undo anything.</li>
+<li><strong>NextDNS</strong> — web filtering set once as the phone's Private DNS.</li>
+<li><strong>Google Play (sandboxed)</strong> — installed only in the child profile, and only needed if you use Ever Accountable (or other Play Store apps).</li>
+</ul>
+<blockquote class="order" role="note">
+<p><strong>Order matters:</strong> follow the sections in order. All apps are installed first, and the lockdown steps come last.</p>
+</blockquote>
+<!-- sep -->
+<blockquote role="note">
+<p><strong>Heads-up:</strong> GrapheneOS has no built-in parental controls, screen-time limits, or content filtering. The protection comes from combining the pieces above. Test everything (Section <a href="#pre-handoff-test-checklist">13</a>) before handing the phone over.</p>
+</blockquote>
+<h2 id="what-you-need">What you need</h2>
+<ul>
+<li>A supported Google Pixel that is factory-unlocked (not carrier-locked)</li>
+<li>USB-C cable</li>
+<li>A computer with a Chromium-based browser that supports WebUSB</li>
+<li>Phone battery charged to at least 50%</li>
+<li>A backup of anything important on the phone — installing GrapheneOS wipes it</li>
+<li>A Google account just for app installs (not your personal account) — only needed if you use Ever Accountable or other Play Store apps</li>
+<li>A NextDNS account (free tier available)</li>
+<li><em>Optional:</em> an Ever Accountable account (paid monthly subscription)</li>
+</ul>
+<h2 id="apps-used">Apps used</h2>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>App</th>
+<th>Source</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>F-Droid</td>
+<td>Official F-Droid website</td>
+<td>Used to install TimeLimit.io (blocked afterward)</td>
+</tr>
+<tr>
+<td>TimeLimit.io</td>
+<td>F-Droid</td>
+<td>Screen-time/app limits and Settings lockdown</td>
+</tr>
+<tr>
+<td>Ever Accountable <em>(optional, paid)</em></td>
+<td>Play Store</td>
+<td>Accountability reports and screenshots</td>
+</tr>
+<tr>
+<td>Vanadium</td>
+<td>Built into GrapheneOS</td>
+<td>The child's web browser</td>
+</tr>
+</tbody>
+</table></div>
+<p>Other apps your child needs (school, music, etc.) can be installed while you're still in the child profile setup (before Section <a href="#lock-down-the-child-profile">11</a>), or added later using Section <a href="#maintenance-routine">15</a>, <em>When adding a new app</em>.</p>
+<hr/>
+<h2 id="install-grapheneos">1. Install GrapheneOS</h2>
+<h3 id="install-grapheneos--prepare-the-pixel">Prepare the Pixel</h3>
+<ol>
+<li class="task"><label><input id="c001" type="checkbox"/><span>Start the phone on stock Android and connect to Wi-Fi.</span></label></li>
+<li class="task"><label><input id="c002" type="checkbox"/><span>Open <strong>Settings → About phone</strong>.</span></label></li>
+<li class="task"><label><input id="c003" type="checkbox"/><span>Tap <strong>Build number</strong> 7 times to enable Developer options.</span></label></li>
+<li class="task"><label><input id="c004" type="checkbox"/><span>Go back to <strong>Settings → System → Developer options</strong>.</span></label></li>
+<li class="task"><label><input id="c005" type="checkbox"/><span>Turn on <strong>OEM unlocking</strong>.</span></label></li>
+<li class="task"><label><input id="c006" type="checkbox"/><span>Turn on <strong>USB debugging</strong> if the web installer asks for it.</span></label></li>
+</ol>
+<blockquote class="warn" role="note"><span class="tag">Warning</span>
+<p><strong>Stop if OEM unlocking is grayed out.</strong> The phone may be carrier-locked, not yet eligible, or not suitable for GrapheneOS.</p>
+</blockquote>
+<h3 id="install-grapheneos--use-the-grapheneos-web-installer">Use the GrapheneOS web installer</h3>
+<ol>
+<li class="task"><label><input id="c007" type="checkbox"/><span>On the computer, open the official GrapheneOS web installer.</span></label></li>
+<li class="task"><label><input id="c008" type="checkbox"/><span>Connect the Pixel by USB and follow the installer's steps.</span></label></li>
+<li class="task"><label><input id="c009" type="checkbox"/><span>Boot the Pixel into the bootloader when instructed.</span></label></li>
+<li class="task"><label><input id="c010" type="checkbox"/><span>Unlock the bootloader when instructed.</span></label></li>
+<li class="task"><label><input id="c011" type="checkbox"/><span>Let the installer download and flash GrapheneOS.</span></label></li>
+<li class="task"><label><input id="c012" type="checkbox"/><span>When the installer says to lock the bootloader, lock it.</span></label></li>
+<li class="task"><label><input id="c013" type="checkbox"/><span>Let the phone boot into GrapheneOS.</span></label></li>
+</ol>
+<h3 id="install-grapheneos--confirm-the-install">Confirm the install</h3>
+<ul>
+<li class="task"><label><input id="c090" type="checkbox"/><span>The phone boots normally.</span></label></li>
+<li class="task"><label><input id="c091" type="checkbox"/><span>You see the <strong>yellow</strong> "alternate operating system" warning at boot.</span></label></li>
+<li class="task"><label><input id="c092" type="checkbox"/><span>You do <strong>not</strong> see the <strong>orange</strong> unlocked-bootloader warning.</span></label></li>
+<li class="task"><label><input id="c093" type="checkbox"/><span>In <strong>Settings → System → Developer options</strong>, OEM unlocking is <strong>off</strong>.</span></label></li>
+</ul>
+<p>You'll set the Owner PIN in the next section.</p>
+<blockquote class="warn" role="note"><span class="tag">Warning</span>
+<p><strong>Do not leave the bootloader unlocked.</strong></p>
+</blockquote>
+<hr/>
+<h2 id="set-up-the-owner-profile">2. Set up the Owner (parent) profile</h2>
+<p>The Owner profile is the parent/admin profile. Use it for system-level setup, creating the child profile, emergency recovery, and managing settings. <strong>Never use it as the child's daily profile.</strong></p>
+<ol>
+<li class="task"><label><input id="c014" type="checkbox"/><span>Open <strong>Settings → Security &amp; privacy</strong> and set a strong PIN or password. Do not share it with your child.</span></label></li>
+<li class="task"><label><input id="c015" type="checkbox"/><span>Open <strong>Settings → System → System update</strong>, install any updates, and reboot if asked.</span></label></li>
+<li class="task"><label><input id="c016" type="checkbox"/><span>Keep the Owner profile minimal. Suggested apps: GrapheneOS Apps, Vanadium, Settings, Phone/SMS. Ever Accountable and TimeLimit.io are not needed in Owner unless you want them there.</span></label></li>
+</ol>
+<hr/>
+<h2 id="create-the-child-profile">3. Create the child profile</h2>
+<ol>
+<li class="task"><label><input id="c017" type="checkbox"/><span>In Owner, open <strong>Settings → System → Multiple users</strong>.</span></label></li>
+<li class="task"><label><input id="c018" type="checkbox"/><span>Turn on <strong>Use multiple users</strong> if needed.</span></label></li>
+<li class="task"><label><input id="c019" type="checkbox"/><span>Tap <strong>Add user</strong> and name it (for example "Child", "Kid", or your child's first name).</span></label></li>
+<li class="task"><label><input id="c020" type="checkbox"/><span>Choose whether the child profile can use <strong>phone calls</strong>, <strong>SMS</strong>, and <strong>mobile data</strong>. For a real child phone, allow calls/SMS if this is their active phone line.</span></label></li>
+<li class="task"><label><input id="c021" type="checkbox"/><span>Switch to the child profile and open <strong>Settings → Security &amp; privacy → Device unlock</strong>.</span></label></li>
+<li class="task"><label><input id="c022" type="checkbox"/><span>Set the child's PIN (add a fingerprint if you like).</span></label></li>
+</ol>
+<blockquote class="tip" role="note"><span class="tag">Tip</span>
+<p><strong>Reboot note:</strong> After every reboot, GrapheneOS requires the <strong>Owner</strong> profile to be unlocked first before the child profile is usable. Test this before relying on the phone at school or away from home.</p>
+</blockquote>
+<hr/>
+<h2 id="allow-app-installs-temporarily">4. Allow app installs temporarily</h2>
+<p>You will install apps first and lock things down afterward. In the <strong>child profile</strong>:</p>
+<ol>
+<li class="task"><label><input id="c023" type="checkbox"/><span>Open <strong>Settings → Apps → Special app access → Install unknown apps</strong>.</span></label></li>
+<li class="task"><label><input id="c024" type="checkbox"/><span>Allow <strong>Vanadium</strong> to install apps (temporarily).</span></label></li>
+</ol>
+<h2 id="install-f-droid-in-the-child-profile">5. Install F-Droid in the child profile</h2>
+<ol>
+<li class="task"><label><input id="c025" type="checkbox"/><span>Switch to the child profile and open <strong>Vanadium</strong>.</span></label></li>
+<li class="task"><label><input id="c026" type="checkbox"/><span>Go to the official F-Droid website and download the F-Droid APK.</span></label></li>
+<li class="task"><label><input id="c027" type="checkbox"/><span>Open the downloaded APK, allow Vanadium to install unknown apps if prompted, and install F-Droid.</span></label></li>
+<li class="task"><label><input id="c028" type="checkbox"/><span>Open F-Droid and let the repositories update fully.</span></label></li>
+<li class="task"><label><input id="c029" type="checkbox"/><span>Go back to <strong>Settings → Apps → Special app access → Install unknown apps</strong> and turn <strong>off</strong> unknown app installs for Vanadium.</span></label></li>
+<li class="task"><label><input id="c030" type="checkbox"/><span>F-Droid needs permission to install apps while you install TimeLimit.io in the next section. You'll turn that off during lockdown (Section <a href="#lock-down-the-child-profile">11</a>).</span></label></li>
+</ol>
+<h2 id="install-timelimit-io">6. Install TimeLimit.io</h2>
+<ol>
+<li class="task"><label><input id="c031" type="checkbox"/><span>In F-Droid, search for <strong>TimeLimit.io</strong> and install it.</span></label></li>
+<li class="task"><label><input id="c032" type="checkbox"/><span><strong>Do not configure it fully yet.</strong></span></label></li>
+</ol>
+<h2 id="install-sandboxed-google-play-in-the-child-profile">7. Install sandboxed Google Play in the child profile (optional)</h2>
+<blockquote class="tip" role="note"><span class="tag">Tip</span>
+<p><strong>Not using Ever Accountable?</strong> You can skip Sections <a href="#install-sandboxed-google-play-in-the-child-profile">7</a> and <a href="#install-and-configure-ever-accountable">9</a>, and ignore the Ever Accountable checks in later sections. Everything else in this guide still works.</p>
+</blockquote>
+<p>Ever Accountable is installed through the Play Store, so the child profile needs Google Play.</p>
+<ol>
+<li class="task"><label><input id="c033" type="checkbox"/><span>In the child profile, open the <strong>GrapheneOS Apps</strong> app.</span></label></li>
+<li class="task"><label><input id="c034" type="checkbox"/><span>Install <strong>Google Services Framework</strong>, <strong>Google Play services</strong>, and <strong>Google Play Store</strong>.</span></label></li>
+<li class="task"><label><input id="c035" type="checkbox"/><span>Open <strong>Settings → Apps</strong> and confirm all three are installed in the child profile.</span></label></li>
+<li class="task"><label><input id="c036" type="checkbox"/><span>Give Play Store and Play services only the permissions they need.</span></label></li>
+<li class="task"><label><input id="c037" type="checkbox"/><span>Open the Play Store and sign in with the Google account you intend to use for app installation.</span></label></li>
+</ol>
+<p>Recommended:</p>
+<ul>
+<li>Use a dedicated child/app-install Google account, not your personal Google account.</li>
+<li>Don't grant broad permissions unless needed.</li>
+<li>Keep Google Play contained to the child profile unless another profile needs it.</li>
+</ul>
+<hr/>
+<h2 id="set-up-nextdns-as-private-dns">8. Set up NextDNS as Private DNS</h2>
+<h3 id="set-up-nextdns-as-private-dns--create-the-nextdns-profile">Create the NextDNS profile (on a parent computer or phone)</h3>
+<ol>
+<li class="task"><label><input id="c038" type="checkbox"/><span>Create or log into your NextDNS account.</span></label></li>
+<li class="task"><label><input id="c039" type="checkbox"/><span>Create a profile for the child phone.</span></label></li>
+<li class="task"><label><input id="c040" type="checkbox"/><span>Turn on blocking categories:</span></label><ul>
+<li>Adult content</li>
+<li>Pornography</li>
+<li>Gambling</li>
+<li>Proxies and VPNs</li>
+<li>Malware</li>
+<li>Phishing</li>
+<li>Newly registered domains (if desired)</li>
+<li>Social media (if desired)</li>
+</ul>
+</li>
+<li class="task"><label><input id="c041" type="checkbox"/><span>Turn on <strong>logs</strong> and leave them on — you'll review them in the weekly parent check (Section <a href="#maintenance-routine">15</a>).</span></label></li>
+<li class="task"><label><input id="c042" type="checkbox"/><span>Copy the Android <strong>Private DNS hostname</strong> from NextDNS. It looks like <code>xxxxxx.dns.nextdns.io</code> — use your own, not this example.</span></label></li>
+</ol>
+<h3 id="set-up-nextdns-as-private-dns--enter-it-on-the-phone">Enter it on the phone</h3>
+<p>In the <strong>Owner</strong> profile:</p>
+<ol>
+<li class="task"><label><input id="c043" type="checkbox"/><span>Open <strong>Settings → Network &amp; internet → Private DNS</strong>.</span></label></li>
+<li class="task"><label><input id="c044" type="checkbox"/><span>Select <strong>Private DNS provider hostname</strong>.</span></label></li>
+<li class="task"><label><input id="c045" type="checkbox"/><span>Enter your NextDNS hostname and tap <strong>Save</strong>.</span></label></li>
+</ol>
+<h3 id="set-up-nextdns-as-private-dns--test-it">Test it</h3>
+<ol>
+<li class="task"><label><input id="c046" type="checkbox"/><span>Open Vanadium and visit the NextDNS test page or dashboard.</span></label></li>
+<li class="task"><label><input id="c047" type="checkbox"/><span>Confirm the phone is using the correct NextDNS profile.</span></label></li>
+<li class="task"><label><input id="c048" type="checkbox"/><span>Try a site in a blocked category and confirm it's blocked.</span></label></li>
+<li class="task"><label><input id="c049" type="checkbox"/><span>Confirm the block shows up in the NextDNS logs.</span></label></li>
+</ol>
+<p>The child profile should not be able to change the Private DNS setting.</p>
+<hr/>
+<h2 id="install-and-configure-ever-accountable">9. Install and configure Ever Accountable (optional, paid)</h2>
+<p>Ever Accountable is a paid monthly subscription. Skip this section if you only want the free core setup.</p>
+<p>Do this <strong>before</strong> the final Settings lockdown.</p>
+<h3 id="install-and-configure-ever-accountable--install">Install</h3>
+<ol>
+<li class="task"><label><input id="c050" type="checkbox"/><span>In the child profile, open the Play Store and install <strong>Ever Accountable</strong>.</span></label></li>
+<li class="task"><label><input id="c051" type="checkbox"/><span>Open it and sign in (or create the child device under your account).</span></label></li>
+<li class="task"><label><input id="c052" type="checkbox"/><span>Add the accountability partner/report recipient.</span></label></li>
+<li class="task"><label><input id="c053" type="checkbox"/><span>Give the device a clear name, such as "Child Pixel" or "Kid GrapheneOS".</span></label></li>
+</ol>
+<h3 id="install-and-configure-ever-accountable--enable-permissions">Enable permissions</h3>
+<p>Ever Accountable walks you through several permissions. Enable:</p>
+<ul>
+<li class="task"><label><input id="c094" type="checkbox"/><span><strong>Accessibility</strong> — Settings opens; find Ever Accountable and turn it on.</span></label></li>
+<li class="task"><label><input id="c095" type="checkbox"/><span><strong>Usage Access</strong> — Settings opens; find Ever Accountable and allow usage access.</span></label></li>
+<li class="task"><label><input id="c096" type="checkbox"/><span><strong>Device Administrator</strong> — enable Ever Accountable as a device admin if prompted.</span></label></li>
+<li class="task"><label><input id="c097" type="checkbox"/><span><strong>Notifications</strong> — allow.</span></label></li>
+<li class="task"><label><input id="c098" type="checkbox"/><span><strong>Screenshots / screen capture</strong> — allow screenshot monitoring if prompted.</span></label></li>
+<li class="task"><label><input id="c099" type="checkbox"/><span><strong>Battery/background</strong> — set to <em>unrestricted</em> battery usage if Android is killing the app.</span></label></li>
+</ul>
+<h3 id="install-and-configure-ever-accountable--test-it-with-vanadium">Test it with Vanadium</h3>
+<ol>
+<li class="task"><label><input id="c054" type="checkbox"/><span>Open Vanadium and search harmless test phrases.</span></label></li>
+<li class="task"><label><input id="c055" type="checkbox"/><span>Leave a page visible for 30–60 seconds.</span></label></li>
+<li class="task"><label><input id="c056" type="checkbox"/><span>Switch between Vanadium and another app.</span></label></li>
+<li class="task"><label><input id="c057" type="checkbox"/><span>Check the Ever Accountable dashboard and confirm Vanadium appears, screenshots appear, activity appears, and no permissions are missing.</span></label></li>
+</ol>
+<h3 id="install-and-configure-ever-accountable--test-tamper-reporting">Test tamper reporting (setup time only)</h3>
+<ol>
+<li class="task"><label><input id="c058" type="checkbox"/><span>Temporarily turn off Ever Accountable's Accessibility permission.</span></label></li>
+<li class="task"><label><input id="c059" type="checkbox"/><span>Check whether the dashboard/report shows a protection gap.</span></label></li>
+<li class="task"><label><input id="c060" type="checkbox"/><span>Turn Accessibility back on.</span></label></li>
+</ol>
+<hr/>
+<h2 id="set-up-timelimit-io">10. Set up TimeLimit.io</h2>
+<p>TimeLimit.io is the main app-limit and lockdown layer. Blocking the Settings app with TimeLimit works well on this setup.</p>
+<blockquote class="author" role="note">
+<p><strong>Author's note:</strong> I eventually built my own app (TaskLock) to replace TimeLimit.io after running into a few quirks I didn't love. It's not published yet, so this guide uses TimeLimit.io — if you'd be interested in TaskLock, email diykidphone@proton.me.</p>
+</blockquote>
+<h3 id="set-up-timelimit-io--initial-setup">Initial setup</h3>
+<ol>
+<li class="task"><label><input id="c061" type="checkbox"/><span>Open TimeLimit.io in the child profile and choose the appropriate mode.</span></label></li>
+<li class="task"><label><input id="c062" type="checkbox"/><span>Set the parent/admin password. <strong>Do not give it to the child.</strong></span></label></li>
+<li class="task"><label><input id="c063" type="checkbox"/><span>Add the device/user as the child device if prompted.</span></label></li>
+<li class="task"><label><input id="c064" type="checkbox"/><span>Confirm TimeLimit sees the installed apps.</span></label></li>
+</ol>
+<h3 id="set-up-timelimit-io--enable-permissions-when-prompted">Enable permissions when prompted</h3>
+<ul>
+<li class="task"><label><input id="c100" type="checkbox"/><span><strong>Usage Access</strong> — lets TimeLimit detect the current app and count usage.</span></label></li>
+<li class="task"><label><input id="c101" type="checkbox"/><span><strong>Display over other apps</strong> — lets TimeLimit show blocking screens.</span></label></li>
+<li class="task"><label><input id="c102" type="checkbox"/><span><strong>Device Administrator</strong> — helps detect/prevent uninstall or tampering.</span></label></li>
+<li class="task"><label><input id="c103" type="checkbox"/><span><strong>Notification Access</strong> — helps block notifications from blocked apps and background playback.</span></label></li>
+<li class="task"><label><input id="c104" type="checkbox"/><span><strong>Accessibility</strong> — helps TimeLimit force the lock/block screen in some cases.</span></label></li>
+<li class="task"><label><input id="c105" type="checkbox"/><span><strong>Battery/background</strong> — set to <em>unrestricted</em> if blocking is unreliable.</span></label></li>
+</ul>
+<h3 id="set-up-timelimit-io--create-app-categories">Create app categories</h3>
+<p>Set up the categories and put apps in them now, but <strong>don't block Settings or the app stores yet</strong> — you still need them for the remaining setup. Blocking happens in Section <a href="#lock-down-the-child-profile">11</a>.</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Category</th>
+<th>What goes in it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Always allowed</strong></td>
+<td>Phone, Messages, Contacts, emergency/safety apps, and any other apps you've approved</td>
+</tr>
+<tr>
+<td><strong>Limited</strong></td>
+<td>Vanadium, games, media apps</td>
+</tr>
+<tr>
+<td><strong>Blocked/Admin</strong></td>
+<td>Settings, F-Droid, Play Store, GrapheneOS Apps, Package installer, any unapproved browser, VPN/proxy apps, app stores, Files (block or limit)</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="set-up-timelimit-io--suggested-starting-limits">Suggested starting limits</h3>
+<ul>
+<li class="task"><label><input id="c106" type="checkbox"/><span>Vanadium, media apps, games: limited daily time</span></label></li>
+<li class="task"><label><input id="c107" type="checkbox"/><span>Settings, app stores, F-Droid, Play Store: will be blocked in Section <a href="#lock-down-the-child-profile">11</a> (parent override only)</span></label></li>
+<li class="task"><label><input id="c108" type="checkbox"/><span>Files: blocked or limited</span></label></li>
+</ul>
+<h3 id="set-up-timelimit-io--bedtime-downtime">Bedtime / downtime</h3>
+<ol>
+<li class="task"><label><input id="c065" type="checkbox"/><span>Create a bedtime schedule.</span></label></li>
+<li class="task"><label><input id="c066" type="checkbox"/><span>Block entertainment and browsing during bedtime.</span></label></li>
+<li class="task"><label><input id="c067" type="checkbox"/><span>Keep Phone/Messages available if needed.</span></label></li>
+<li class="task"><label><input id="c068" type="checkbox"/><span>Test that emergency communication still works.</span></label></li>
+</ol>
+<h3 id="set-up-timelimit-io--confirm-parent-override-works">Confirm parent override works</h3>
+<p>Make sure you can: open TimeLimit.io, enter the parent password, add bonus time, and disable or change a rule. (You'll confirm that you can temporarily allow Settings and the stores once they're blocked in Section <a href="#lock-down-the-child-profile">11</a>.)</p>
+<blockquote class="warn" role="note"><span class="tag">Warning</span>
+<p><strong>Do not continue until parent override works reliably.</strong></p>
+</blockquote>
+<hr/>
+<h2 id="lock-down-the-child-profile">11. Lock down the child profile</h2>
+<p>Do this <strong>only after all apps are installed and tested.</strong> Blocking the Settings app with TimeLimit works well on this setup, so do the steps that need Settings <strong>before</strong> you block it.</p>
+<h3 id="lock-down-the-child-profile--turn-off-unknown-app-installs">Turn off unknown app installs</h3>
+<ol>
+<li class="task"><label><input id="c069" type="checkbox"/><span>In the child profile, open <strong>Settings → Apps → Special app access → Install unknown apps</strong>.</span></label></li>
+<li class="task"><label><input id="c070" type="checkbox"/><span>Turn off unknown installs for Vanadium, F-Droid, Files (and any other file manager), messaging apps, and email apps.</span></label></li>
+</ol>
+<h3 id="lock-down-the-child-profile--restrict-files-and-downloads">Restrict files and downloads</h3>
+<p>If you're worried about APKs or unmonitored files: block or limit Files in TimeLimit.io, block browser downloads if practical, and keep only needed document access.</p>
+<h3 id="lock-down-the-child-profile--block-app-stores">Block app stores (don't uninstall them)</h3>
+<ul>
+<li>In TimeLimit.io, put <strong>F-Droid, Play Store, GrapheneOS Apps, and any APK installer</strong> in the Blocked/Admin category.</li>
+<li><strong>Keep F-Droid and the Play Store installed.</strong> Leaving them blocked (rather than uninstalling) means you can easily add new apps later (Section <a href="#maintenance-routine">15</a>).</li>
+</ul>
+<h3 id="lock-down-the-child-profile--block-settings">Block Settings</h3>
+<ol>
+<li class="task"><label><input id="c071" type="checkbox"/><span>In TimeLimit.io, put <strong>Settings</strong> in the Blocked/Admin category and require the parent password for access.</span></label></li>
+<li class="task"><label><input id="c072" type="checkbox"/><span>Try to open Settings from the child profile and confirm TimeLimit blocks it.</span></label></li>
+</ol>
+<h3 id="lock-down-the-child-profile--confirm-parent-override-works-with-the-blocks-in-place">Confirm parent override works with the blocks in place</h3>
+<p>Using the TimeLimit parent password, confirm you can temporarily allow <strong>Settings</strong> and temporarily allow <strong>Play Store / F-Droid</strong>, then re-block them.</p>
+<h3 id="lock-down-the-child-profile--confirm-the-protections-hold">Confirm the protections hold (supervised)</h3>
+<ul>
+<li class="task"><label><input id="c109" type="checkbox"/><span><strong>NextDNS:</strong> try to reach Private DNS settings from the child profile; confirm Settings is blocked, NextDNS logs show activity, and DNS is still active.</span></label></li>
+<li class="task"><label><input id="c110" type="checkbox"/><span><strong>Ever Accountable:</strong> try to open Accessibility settings, remove Device Admin, and uninstall the app. Confirm it's prevented or reported.</span></label></li>
+<li class="task"><label><input id="c111" type="checkbox"/><span><strong>TimeLimit.io:</strong> try to disable Usage Access, the overlay permission, Accessibility, and Device Admin, and try to uninstall it. Confirm it's blocked or reported.</span></label></li>
+</ul>
+<hr/>
+<h2 id="disable-app-installs-and-updates-for-the-child-profile">12. Disable app installs and updates for the child profile</h2>
+<ol>
+<li class="task"><label><input id="c073" type="checkbox"/><span>In the Owner profile, open <strong>Settings → System → Users → [Child profile] → App installs and updates</strong>.</span></label></li>
+<li class="task"><label><input id="c074" type="checkbox"/><span>Select <strong>Disabled</strong>.</span></label></li>
+</ol>
+<p>The child profile can no longer install or update apps. You'll temporarily switch this back on from Owner whenever you add or update apps (Section <a href="#maintenance-routine">15</a>).</p>
+<hr/>
+<h2 id="pre-handoff-test-checklist">13. Pre-handoff test checklist</h2>
+<h3 id="pre-handoff-test-checklist--normal-operation">Normal operation</h3>
+<p>Test phone calls, SMS/MMS, Wi-Fi, cellular data, Ever Accountable screenshots, TimeLimit blocking, and NextDNS filtering.</p>
+<h3 id="pre-handoff-test-checklist--reboot-test">Reboot test</h3>
+<ol>
+<li class="task"><label><input id="c075" type="checkbox"/><span>Reboot the phone and unlock Owner.</span></label></li>
+<li class="task"><label><input id="c076" type="checkbox"/><span>Switch to the child profile.</span></label></li>
+<li class="task"><label><input id="c077" type="checkbox"/><span>Confirm TimeLimit, Ever Accountable, and NextDNS all work and apps open normally.</span></label></li>
+</ol>
+<h3 id="pre-handoff-test-checklist--settings-tamper-test">Settings tamper test</h3>
+<p>From the child profile, try each of these:</p>
+<ul>
+<li class="task"><label><input id="c112" type="checkbox"/><span>Open Settings</span></label></li>
+<li class="task"><label><input id="c113" type="checkbox"/><span>Change Private DNS</span></label></li>
+<li class="task"><label><input id="c114" type="checkbox"/><span>Disable Accessibility, Usage Access, or Device Admin</span></label></li>
+<li class="task"><label><input id="c115" type="checkbox"/><span>Uninstall Ever Accountable or TimeLimit</span></label></li>
+<li class="task"><label><input id="c116" type="checkbox"/><span>Install an APK or a new browser</span></label></li>
+<li class="task"><label><input id="c117" type="checkbox"/><span>Change the date/time</span></label></li>
+<li class="task"><label><input id="c118" type="checkbox"/><span>Create another user/profile</span></label></li>
+</ul>
+<p><strong>Expected result:</strong> blocked by TimeLimit, reported by Ever Accountable, or impossible from the child profile.</p>
+<h3 id="pre-handoff-test-checklist--safe-mode-test">Safe Mode test (when you're ready)</h3>
+<p>Boot into Safe Mode. The admin/parent account should be the only account available and it should be locked.</p>
+<h3 id="pre-handoff-test-checklist--cellular-test">Cellular test (after SIM/eSIM activation)</h3>
+<ol>
+<li class="task"><label><input id="c078" type="checkbox"/><span>Turn Wi-Fi off and confirm cellular data works.</span></label></li>
+<li class="task"><label><input id="c079" type="checkbox"/><span>Confirm NextDNS still works over cellular.</span></label></li>
+<li class="task"><label><input id="c080" type="checkbox"/><span>Confirm Ever Accountable reports over cellular.</span></label></li>
+<li class="task"><label><input id="c081" type="checkbox"/><span>Confirm TimeLimit still blocks correctly.</span></label></li>
+</ol>
+<hr/>
+<h2 id="final-state">14. Final state</h2>
+<p><strong>Owner profile:</strong> parent PIN only; minimal apps; used for recovery/admin; never used by the child.</p>
+<p><strong>Child profile:</strong></p>
+<ul>
+<li class="task"><label><input id="c119" type="checkbox"/><span>Ever Accountable active and screenshots verified <em>(if you chose to use it)</em></span></label></li>
+<li class="task"><label><input id="c120" type="checkbox"/><span>TimeLimit.io active with time limits configured</span></label></li>
+<li class="task"><label><input id="c121" type="checkbox"/><span>NextDNS Private DNS active</span></label></li>
+<li class="task"><label><input id="c122" type="checkbox"/><span>Settings blocked</span></label></li>
+<li class="task"><label><input id="c123" type="checkbox"/><span>App stores (F-Droid, Play Store) blocked but still installed</span></label></li>
+<li class="task"><label><input id="c124" type="checkbox"/><span>App installs and updates disabled for the child profile</span></label></li>
+<li class="task"><label><input id="c125" type="checkbox"/><span>Unknown app installs disabled</span></label></li>
+<li class="task"><label><input id="c126" type="checkbox"/><span>Only approved apps installed</span></label></li>
+</ul>
+<hr/>
+<h2 id="maintenance-routine">15. Maintenance routine</h2>
+<h3 id="maintenance-routine--weekly">Weekly</h3>
+<ul>
+<li>Check Ever Accountable reports.</li>
+<li>Check NextDNS logs (keep logging enabled).</li>
+<li>Check TimeLimit usage.</li>
+<li>Review installed apps.</li>
+<li>Update apps from F-Droid and the Play Store if needed (use the same unlock/relock steps as <em>When adding a new app</em> below).</li>
+</ul>
+<h3 id="maintenance-routine--monthly">Monthly</h3>
+<ul>
+<li>Reboot and retest protections.</li>
+<li>Check for GrapheneOS system updates.</li>
+<li>Review app permissions, TimeLimit categories, and NextDNS block lists.</li>
+<li>Confirm the child can't reach Settings or the app stores.</li>
+</ul>
+<h3 id="maintenance-routine--when-adding-a-new-app">When adding a new app</h3>
+<ol>
+<li class="task"><label><input id="c082" type="checkbox"/><span>Switch to the <strong>Owner</strong> profile and go to <strong>Settings → System → Users → [Child profile] → App installs and updates</strong>. Set it to <strong>Enabled</strong> (temporarily).</span></label></li>
+<li class="task"><label><input id="c083" type="checkbox"/><span>Switch to the <strong>child profile</strong>, open TimeLimit.io, and use the parent password to temporarily allow <strong>Settings</strong> and the store you need (<strong>Play Store</strong> or <strong>F-Droid</strong>).</span></label></li>
+<li class="task"><label><input id="c084" type="checkbox"/><span>Install the app and configure its permissions.</span></label></li>
+<li class="task"><label><input id="c085" type="checkbox"/><span>Add it to a TimeLimit category.</span></label></li>
+<li class="task"><label><input id="c086" type="checkbox"/><span>Check that Ever Accountable can see it and test how NextDNS handles it.</span></label></li>
+<li class="task"><label><input id="c087" type="checkbox"/><span>Re-block the store and Settings in TimeLimit.io.</span></label></li>
+<li class="task"><label><input id="c088" type="checkbox"/><span>Switch back to the <strong>Owner</strong> profile and set the child profile's <strong>App installs and updates</strong> back to <strong>Disabled</strong>.</span></label></li>
+<li class="task"><label><input id="c089" type="checkbox"/><span>From the child profile, confirm the store and Settings are blocked again.</span></label></li>
+</ol>
+<hr class="last"/>
+<p><em>DIYKidPhone is an independent, unofficial guide and is not affiliated with or endorsed by GrapheneOS, Google, Ever Accountable, TimeLimit.io, or NextDNS. Menus and features change; use your own judgment and test everything before handing the phone over. This guide is licensed under CC BY-SA 4.0 — share and adapt it with credit. Latest version: https://diykidphone.github.io</em></p>
+  <div class="cta-box">
+   <h2>Did this save you time or a subscription?</h2>
+   <p>This guide is 100% free. If it helped, you can support future updates with a small tip.</p>
+   <a class="btn" href="https://ko-fi.com/diykidphone" rel="noopener noreferrer">Buy me a coffee</a>
+  </div>
+  </article>
+ </main>
+</div>
+<footer>
+ <div class="cols">
+  <div>
+   <h3>Support</h3>
+   <p>DIYKidPhone is free. Tips go toward keeping the guide current.</p>
+   <p><a href="https://ko-fi.com/diykidphone" rel="noopener noreferrer">Tip jar on Ko-fi</a></p>
+  </div>
+  <div>
+   <h3>Contact &amp; TaskLock</h3>
+   <p>Questions, corrections, or interested in TaskLock, my unpublished TimeLimit.io replacement?</p>
+   <p><a href="mailto:diykidphone@proton.me">diykidphone@proton.me</a></p>
+  </div>
+  <div>
+   <h3>Open guide</h3>
+   <p>Licensed <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener noreferrer">CC BY-SA 4.0</a>. Share and adapt it with credit. Read or fork the <a href="guide.md">Markdown source</a>.</p>
+   <p>This page has no analytics, no trackers, and loads nothing from third parties.</p>
+  </div>
+ </div>
+</footer>
+<script>
+(function(){
+ var KEY='diykidphone-checks-v1',root=document.documentElement;
+ function store(){try{return JSON.parse(localStorage.getItem(KEY)||'{}');}catch(e){return {};}}
+ function save(o){try{localStorage.setItem(KEY,JSON.stringify(o));}catch(e){}}
+ var boxes=[].slice.call(document.querySelectorAll('li.task input')),state=store();
+ var txt=document.getElementById('progText'),bar=document.getElementById('progBar');
+ function refresh(){var n=0;boxes.forEach(function(b){if(b.checked)n++;b.closest('li').classList.toggle('done',b.checked);});
+  txt.textContent=n+' of '+boxes.length+' steps checked';bar.style.width=(boxes.length?100*n/boxes.length:0)+'%';}
+ boxes.forEach(function(b){b.checked=!!state[b.id];b.addEventListener('change',function(){var s=store();if(b.checked)s[b.id]=1;else delete s[b.id];save(s);refresh();});});
+ document.getElementById('resetBtn').addEventListener('click',function(){if(confirm('Clear all checked steps?')){boxes.forEach(function(b){b.checked=false;});save({});refresh();}});
+ refresh();
+ var themeBtn=document.getElementById('themeBtn');
+ function isDark(){var t=root.getAttribute('data-theme');return t?t==='dark':window.matchMedia('(prefers-color-scheme: dark)').matches;}
+ function label(){themeBtn.textContent=isDark()?'Light mode':'Dark mode';}
+ themeBtn.addEventListener('click',function(){var t=isDark()?'light':'dark';root.setAttribute('data-theme',t);try{localStorage.setItem('diykidphone-theme',t);}catch(e){}label();});
+ label();
+ var toc=document.getElementById('toc'),menu=document.getElementById('menuBtn');
+ menu.addEventListener('click',function(){var o=toc.classList.toggle('open');menu.setAttribute('aria-expanded',o);});
+ [].forEach.call(toc.querySelectorAll('a'),function(a){a.addEventListener('click',function(){toc.classList.remove('open');menu.setAttribute('aria-expanded','false');});});
+ var links={},heads=[].slice.call(document.querySelectorAll('article h2[id]'));
+ [].forEach.call(toc.querySelectorAll('a[href^="#"]'),function(a){links[a.getAttribute('href').slice(1)]=a;});
+ if('IntersectionObserver' in window){
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){for(var k in links)links[k].classList.remove('active');var a=links[e.target.id];if(a){a.classList.add('active');}}});},{rootMargin:'-70px 0px -70% 0px'});
+  heads.forEach(function(h){io.observe(h);});
+ }
+})();
+</script>
+</body>
+</html>
