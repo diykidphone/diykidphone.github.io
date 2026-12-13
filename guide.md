@@ -403,3 +403,5 @@ Boot into Safe Mode. The admin/parent account should be the only account availab
 ---
 
 *DIYKidPhone is an independent, unofficial guide and is not affiliated with or endorsed by GrapheneOS, Google, Ever Accountable, TimeLimit.io, or NextDNS. Menus and features change; use your own judgment and test everything before handing the phone over. This guide is licensed under CC BY-SA 4.0 — share and adapt it with credit. Latest version: https://diykidphone.github.io*
+
+*This guide is 100% free. Optional tips on Ko-fi help keep it updated: https://ko-fi.com/diykidphone*

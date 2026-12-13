@@ -23,6 +23,10 @@ The core setup (**GrapheneOS + TimeLimit.io + NextDNS**) has no subscription fee
 
 **Ever Accountable is an optional paid add-on** (monthly subscription) for parents who want accountability reports and screenshots. The guide marks every Ever Accountable step as optional, so you can skip them.
 
+## Support
+
+This guide is 100% free. If it helped, an optional tip on [Ko-fi](https://ko-fi.com/diykidphone) helps keep it updated.
+
 ## About this project
 
 - No analytics, no trackers, no third-party requests: the web version is a single self-contained HTML file.
