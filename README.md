@@ -29,7 +29,7 @@ This guide is 100% free. If it helped, an optional tip on [Ko-fi](https://ko-fi.
 
 ## About this project
 
-- No analytics, no trackers, no third-party requests: the web version is a single self-contained HTML file.
+- The web version uses GoatCounter, a privacy-friendly, cookie-free visitor counter that collects no personal data.
 - Independent and unofficial. Not affiliated with GrapheneOS, Google, Ever Accountable, TimeLimit.io, or NextDNS.
 - Corrections and suggestions are welcome. Please open an issue.
 
